@@ -5,7 +5,7 @@ body.style.justifyContent = "center";
 body.style.alignItems = "center";
 body.style.flexDirection = "column";
 body.style.gap = "10px";
-const container = document.querySelector("div");
+const container = document.querySelector(".grid");
 container.style.display = "flex";
 container.style.width = "768px";
 container.style.height = "768px";
@@ -16,10 +16,11 @@ let gridSize = 16;
 let boxSize = 768 / gridSize;
 let counter = gridSize * gridSize;
 let holdClick = false;
+let setMaxOpacity = false;
 
 createGrid();
 
-const newGrid = document.querySelector("button");
+const newGrid = document.querySelector(".new");
 newGrid.addEventListener("click", ()=>{
     // remove past gridElement from container
     while(container.firstChild){
@@ -39,6 +40,11 @@ newGrid.addEventListener("click", ()=>{
         }
     }
 })
+
+// toggle opacity
+const maxOpacity = document.querySelector(".max");
+// set not to toggle yes or no
+maxOpacity.addEventListener("click",()=> setMaxOpacity = !setMaxOpacity);
 
 // generate etch a sketch grid
 function createGrid(){
@@ -63,19 +69,29 @@ function createGrid(){
         })
 
         gridElement.addEventListener("click", ()=>{
-            gridElement.opacity = Math.min(gridElement.opacity += 0.1, 1);
+            // toggle opacity
+            if(setMaxOpacity === true){
+                gridElement.opacity = 1;
+            }else{
+                gridElement.opacity = Math.min(gridElement.opacity += 0.1, 1);
+            }
+            // randomise color
             gridElement.style.backgroundColor = `rgb(${randomInteger()},${randomInteger()},${randomInteger()}, ${gridElement.opacity})`;
         })
         gridElement.addEventListener("mouseover", ()=>{
             if(holdClick === true){
-                gridElement.opacity = Math.min(gridElement.opacity += 0.1, 1);
+                if(setMaxOpacity === true){
+                    gridElement.opacity = 1;
+                }else{
+                    gridElement.opacity = Math.min(gridElement.opacity += 0.1, 1);
+                }
                 gridElement.style.backgroundColor = `rgba(${randomInteger()},${randomInteger()},${randomInteger()}, ${gridElement.opacity})`;
             }
-
-        })
+        })   
     }
 }
 
+// set random rgb value
 function randomInteger(){
     return Math.round(Math.random() * (255 - 0));
 }
