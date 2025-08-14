@@ -49,6 +49,7 @@ function createGrid(){
         gridElement.style.borderWidth = "thin";
         gridElement.style.width = `${boxSize}px`;
         gridElement.style.height = `${boxSize}px`;
+        gridElement.opacity = 0;
         container.appendChild(gridElement);
         console.log(counter);
 
@@ -60,15 +61,23 @@ function createGrid(){
         document.addEventListener("mouseup", ()=>{
             holdClick = false;
         })
+
         gridElement.addEventListener("click", ()=>{
-            gridElement.style.backgroundColor = "red";
+            gridElement.opacity = Math.min(gridElement.opacity += 0.1, 1);
+            gridElement.style.backgroundColor = `rgb(${randomInteger()},${randomInteger()},${randomInteger()}, ${gridElement.opacity})`;
         })
         gridElement.addEventListener("mouseover", ()=>{
             if(holdClick === true){
-                gridElement.style.backgroundColor = "red";
+                gridElement.opacity = Math.min(gridElement.opacity += 0.1, 1);
+                gridElement.style.backgroundColor = `rgba(${randomInteger()},${randomInteger()},${randomInteger()}, ${gridElement.opacity})`;
             }
 
         })
     }
 }
+
+function randomInteger(){
+    return Math.round(Math.random() * (255 - 0));
+}
+
 
